@@ -6,16 +6,24 @@ import { useState } from "react";
 import { authClient } from "@/lib/auth-client";
 
 /** Only allow same-site relative redirects (blocks //evil.com and absolute URLs). */
-function safeNext(value: string | null) {
+function safeNext(value: string | null, fallback: string) {
   if (!value || !value.startsWith("/") || value.startsWith("//") || value.startsWith("/\\"))
-    return "/account";
+    return fallback;
   return value;
 }
 
-export function AuthForm({ mode }: { mode: "login" | "register" }) {
+export function AuthForm({
+  mode,
+  defaultNext = "/account",
+  hideSwitch = false,
+}: {
+  mode: "login" | "register";
+  defaultNext?: string;
+  hideSwitch?: boolean;
+}) {
   const router = useRouter();
   const params = useSearchParams();
-  const next = safeNext(params.get("next"));
+  const next = safeNext(params.get("next"), defaultNext);
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
 
@@ -117,7 +125,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
         {pending ? "Please wait…" : mode === "login" ? "Sign in" : "Create account"}
       </button>
 
-      <p className="text-center text-sm text-navy-700">
+      <p className={`text-center text-sm text-navy-700 ${hideSwitch ? "hidden" : ""}`}>
         {mode === "login" ? (
           <>
             New customer?{" "}

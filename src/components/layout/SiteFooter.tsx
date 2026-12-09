@@ -20,6 +20,8 @@ const columns = [
       { href: "/about", label: "About" },
       { href: "/contact", label: "Contact" },
       { href: "/faq", label: "FAQ" },
+      { href: "/account", label: "My account" },
+      { href: "/admin/login", label: "Admin login" },
     ],
   },
   {

@@ -24,6 +24,8 @@ const notices: Record<string, string> = {
 const errors: Record<string, string> = {
   invalid: "Something was wrong with that request. Please try again.",
   unavailable: "That product is not available to order yet.",
+  notadmin:
+    "This account does not have admin access. To make it an admin, run on your computer: npm run admin:promote -- your-email, then sign in again.",
 };
 
 export default function AccountPage({ searchParams }: PageProps<"/account">) {

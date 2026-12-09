@@ -36,10 +36,20 @@ export function SiteHeader() {
       {/* Top bar */}
       <div className="bg-navy-950 text-navy-100">
         <div className="container-page flex h-9 items-center justify-between text-xs">
-          <p>Professional web applications · Made in Sri Lanka</p>
-          <Link href="/payment" className="hidden hover:text-white sm:block">
-            Payment by bank transfer · {bankTransfer.bankName}
-          </Link>
+          <p className="hidden sm:block">Professional web applications · Made in Sri Lanka</p>
+          <div className="flex items-center gap-4">
+            <Link href="/payment" className="hidden hover:text-white md:block">
+              Payment by bank transfer · {bankTransfer.bankName}
+            </Link>
+            <span aria-hidden className="hidden text-navy-600 md:inline">|</span>
+            <Link href="/login" className="hover:text-white">
+              Customer login
+            </Link>
+            <span aria-hidden className="text-navy-600">|</span>
+            <Link href="/admin/login" className="font-semibold text-gold-400 hover:text-gold-100">
+              Admin login
+            </Link>
+          </div>
         </div>
       </div>
 
@@ -74,7 +84,12 @@ export function SiteHeader() {
             className="absolute right-0 mt-2 w-60 border border-navy-100 border-t-[3px] border-t-gold-500 bg-white shadow-lg"
           >
             <ul className="divide-y divide-navy-100">
-              {[...mainNav, { href: "/account", label: "My account" }].map((item) => (
+              {[
+                ...mainNav,
+                { href: "/account", label: "My account" },
+                { href: "/login", label: "Customer login" },
+                { href: "/admin/login", label: "Admin login" },
+              ].map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
