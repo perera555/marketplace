@@ -120,7 +120,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
           </div>
 
           {product.pricing === "PAID" && (
-            <div className="mt-6 rounded-xl bg-navy-50 p-4">
+            <div className="mt-6 bg-navy-50 p-4">
               <p className="text-xs font-semibold uppercase tracking-wider text-gold-700">Payment</p>
               <p className="mt-1 text-sm font-semibold text-navy-900">Bank transfer · Bank of Ceylon</p>
               <p className="mt-1 text-xs leading-5 text-navy-700">

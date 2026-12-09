@@ -30,7 +30,7 @@ export function CatalogueView({
   return (
     <div className="container-page py-12">
       <nav aria-label="Catalogue filter">
-        <ul className="inline-flex rounded-xl border border-navy-100 bg-navy-50 p-1">
+        <ul className="inline-flex border border-navy-100 bg-navy-50 p-1">
           {tabs.map((t) => {
             const isActive = t.key === active;
             return (
@@ -38,9 +38,9 @@ export function CatalogueView({
                 <Link
                   href={t.href}
                   aria-current={isActive ? "page" : undefined}
-                  className={`flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition ${
+                  className={`flex items-center gap-2 px-4 py-2 text-sm font-semibold transition ${
                     isActive
-                      ? "bg-navy-900 text-white shadow"
+                      ? "bg-navy-900 text-white"
                       : "text-navy-700 hover:bg-white hover:text-navy-900"
                   }`}
                 >
@@ -60,7 +60,7 @@ export function CatalogueView({
       </nav>
 
       {products.length === 0 ? (
-        <div className="mt-10 rounded-2xl border border-dashed border-navy-200 bg-navy-50/50 px-6 py-16 text-center">
+        <div className="mt-10 border border-dashed border-navy-200 bg-navy-50/50 px-6 py-16 text-center">
           <p className="font-display text-2xl text-navy-900">Nothing here yet</p>
           <p className="mx-auto mt-2 max-w-md text-navy-700">{emptyText}</p>
           <Link href="/products" className="btn-navy mt-6">

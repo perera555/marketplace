@@ -1,19 +1,27 @@
 ﻿import Link from "next/link";
-import { mainNav, site } from "@/lib/site";
+import { bankTransfer, mainNav, site } from "@/lib/site";
 
-export function Logo() {
+export function Logo({ dark = false }: { dark?: boolean }) {
   return (
-    <Link href="/" className="flex items-center gap-2.5" aria-label={`${site.name} home`}>
+    <Link href="/" className="flex items-center gap-3" aria-label={`${site.name} home`}>
       <span
         aria-hidden
-        className="flex size-9 items-center justify-center rounded-lg bg-gold-500 text-base font-black text-navy-950"
+        className="font-display flex size-10 items-center justify-center border-2 border-gold-500 bg-navy-900 text-lg text-gold-400"
       >
         D
       </span>
       <span className="leading-tight">
-        <span className="block text-sm font-bold text-white">Dhanushka</span>
-        <span className="block text-[11px] font-medium uppercase tracking-[0.2em] text-gold-400">
-          Software
+        <span
+          className={`font-display block text-base tracking-wide ${dark ? "text-white" : "text-navy-900"}`}
+        >
+          DHANUSHKA
+        </span>
+        <span
+          className={`block text-[10px] font-semibold uppercase tracking-[0.28em] ${
+            dark ? "text-gold-400" : "text-gold-700"
+          }`}
+        >
+          Software Marketplace
         </span>
       </span>
     </Link>
@@ -22,16 +30,26 @@ export function Logo() {
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-white/10 bg-navy-950/95 backdrop-blur">
-      <div className="container-page flex h-16 items-center justify-between gap-6">
+    <header className="sticky top-0 z-40 bg-white shadow-[0_1px_0_0_var(--color-navy-100)]">
+      {/* Top bar */}
+      <div className="bg-navy-950 text-navy-100">
+        <div className="container-page flex h-9 items-center justify-between text-xs">
+          <p>Professional web applications · Made in Sri Lanka</p>
+          <Link href="/payment" className="hidden hover:text-white sm:block">
+            Payment by bank transfer · {bankTransfer.bankName}
+          </Link>
+        </div>
+      </div>
+
+      <div className="container-page flex h-[72px] items-center justify-between gap-6">
         <Logo />
         <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center gap-1">
+          <ul className="flex items-center">
             {mainNav.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="rounded-md px-3 py-2 text-sm font-medium text-navy-100 hover:bg-white/10 hover:text-white"
+                  className="block border-b-2 border-transparent px-3 py-6 text-sm font-medium text-navy-800 hover:border-gold-500 hover:text-navy-950"
                 >
                   {item.label}
                 </Link>
@@ -39,24 +57,24 @@ export function SiteHeader() {
             ))}
           </ul>
         </nav>
-        <Link href="/products" className="btn-gold hidden sm:inline-flex">
-          Browse software
+        <Link href="/contact" className="btn-navy hidden xl:inline-flex">
+          Request a Quote
         </Link>
         {/* Mobile menu: native <details>, no client JS required */}
         <details className="relative lg:hidden">
-          <summary className="flex cursor-pointer list-none items-center rounded-md px-3 py-2 text-sm font-semibold text-white hover:bg-white/10 [&::-webkit-details-marker]:hidden">
+          <summary className="flex cursor-pointer list-none items-center border border-navy-200 px-4 py-2 text-sm font-semibold text-navy-900 hover:bg-navy-50 [&::-webkit-details-marker]:hidden">
             Menu
           </summary>
           <nav
             aria-label="Mobile"
-            className="absolute right-0 mt-2 w-56 rounded-xl border border-navy-800 bg-navy-900 p-2 shadow-xl"
+            className="absolute right-0 mt-2 w-60 border border-navy-100 border-t-[3px] border-t-gold-500 bg-white shadow-lg"
           >
-            <ul>
+            <ul className="divide-y divide-navy-100">
               {mainNav.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="block rounded-md px-3 py-2 text-sm text-navy-100 hover:bg-white/10 hover:text-white"
+                    className="block px-4 py-3 text-sm text-navy-800 hover:bg-navy-50"
                   >
                     {item.label}
                   </Link>

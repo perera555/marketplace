@@ -27,7 +27,7 @@
 
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-display: var(--font-baskerville), Georgia, serif;
 }
 
 @layer base {
@@ -39,7 +39,7 @@
   }
   h1,
   h2 {
-    @apply font-display tracking-tight;
+    @apply font-display font-normal;
     font-optical-sizing: auto;
   }
   ::selection {
@@ -53,39 +53,37 @@
 @utility container-page {
   @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
 }
+/* Classic corporate: square corners, flat colours, thin borders */
 @utility btn {
-  @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition-colors;
+  @apply inline-flex items-center justify-center gap-2 rounded-none px-6 py-2.5 text-sm font-semibold tracking-wide transition-colors;
 }
 @utility btn-gold {
-  @apply btn bg-linear-to-b from-gold-400 to-gold-500 text-navy-950 shadow-lg shadow-gold-500/20 ring-1 ring-inset ring-white/30 hover:from-gold-400 hover:to-gold-400;
-}
-/* Decorative dot grid for dark sections */
-@utility bg-grid-dark {
-  background-image: radial-gradient(rgb(255 255 255 / 0.08) 1px, transparent 1px);
-  background-size: 22px 22px;
-}
-/* Gold gradient text (decorative headline accent; used on navy only) */
-@utility text-gold-gradient {
-  @apply bg-linear-to-r from-gold-400 via-gold-100 to-gold-400 bg-clip-text text-transparent;
+  @apply btn bg-gold-500 text-navy-950 hover:bg-gold-400;
 }
 @utility btn-navy {
   @apply btn bg-navy-900 text-white hover:bg-navy-700;
 }
 @utility btn-outline-light {
-  @apply btn border border-white/40 text-white hover:bg-white/10;
+  @apply btn border border-white/50 text-white hover:bg-white/10;
 }
 @utility btn-outline {
-  @apply btn border border-navy-200 text-navy-900 hover:bg-navy-50;
+  @apply btn border border-navy-900 text-navy-900 hover:bg-navy-900 hover:text-white;
 }
 @utility eyebrow {
   @apply text-xs font-semibold uppercase tracking-[0.18em] text-gold-700;
 }
 @utility card {
-  @apply rounded-2xl border border-navy-100 bg-white shadow-sm;
+  @apply border border-navy-100 bg-white;
+}
+@utility badge {
+  @apply inline-flex items-center border px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wider;
+}
+@utility link-gold {
+  @apply font-semibold text-gold-700 underline decoration-gold-500/40 underline-offset-4 hover:decoration-gold-700;
 }
 @utility prose-page {
   & h2 {
-    @apply mt-10 mb-3 text-xl font-semibold text-navy-900;
+    @apply mt-10 mb-3 text-xl text-navy-900;
   }
   & p,
   & li {

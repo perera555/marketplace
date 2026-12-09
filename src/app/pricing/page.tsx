@@ -36,13 +36,13 @@ export default function PricingPage() {
             </li>
           ))}
         </ul>
-        <div className="mt-12 rounded-2xl border border-gold-100 bg-gold-50 p-6 text-sm leading-6 text-gold-700">
+        <div className="mt-12 border border-gold-100 bg-gold-50 p-6 text-sm leading-6 text-gold-700">
           Installation services are quoted individually because every hosting setup
           is different. The exact permissions of each tier (number of installations,
           modification, redistribution, updates and support) are set out in the
           licence agreement for that product.
         </div>
-        <div className="mt-6 flex flex-col gap-4 rounded-2xl border border-navy-100 p-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-6 flex flex-col gap-4 border border-navy-100 p-6 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2 className="font-semibold">Payment by bank transfer</h2>
             <p className="mt-1 text-sm text-navy-700">

@@ -34,15 +34,17 @@ const columns = [
 
 export function SiteFooter() {
   return (
-    <footer className="mt-auto bg-navy-950 text-navy-100">
+    <footer className="mt-auto border-t-[3px] border-gold-500 bg-navy-950 text-navy-100">
       <div className="container-page grid gap-10 py-14 md:grid-cols-4">
         <div>
-          <Logo />
+          <Logo dark />
           <p className="mt-4 text-sm leading-6 text-navy-200">{site.description}</p>
         </div>
         {columns.map((col) => (
           <div key={col.title}>
-            <h2 className="text-sm font-semibold text-gold-400">{col.title}</h2>
+            <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.18em] text-gold-400">
+              {col.title}
+            </h2>
             <ul className="mt-4 space-y-2">
               {col.links.map((l) => (
                 <li key={l.href}>

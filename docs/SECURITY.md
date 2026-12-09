@@ -4,6 +4,12 @@
 
 - Security headers on all routes (`next.config.ts`): `X-Content-Type-Options`, `X-Frame-Options: DENY`,
   `Referrer-Policy`, `Permissions-Policy`, `Strict-Transport-Security`; `X-Powered-By` disabled.
+- **No downloads exist yet.** The site has no download links, routes or package files, so nothing
+  can be downloaded with or without payment.
+- Build guard `scripts/check-public-assets.mjs` (runs before every `npm run build`, locally and on
+  Vercel) fails the build if a package/archive/secret file (`.zip`, `.rar`, `.7z`, `.exe`, `.sql`,
+  `.env`, `.pem`, …) or any file over 5 MB is placed in `public/`, because everything in `public/`
+  is downloadable by anyone.
 - No secrets in the repository; `.env*` ignored except `.env.example` (placeholders only).
 - No forms, accounts or data collection yet.
 - `robots.txt` excludes future private areas (`/admin`, `/dashboard`, `/api`, `/checkout`).

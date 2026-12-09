@@ -56,9 +56,7 @@ export default function PaymentPage() {
           </div>
 
           <aside className="space-y-6">
-            <div className="relative isolate overflow-hidden rounded-2xl bg-navy-950 p-7 text-white shadow-xl shadow-navy-900/20">
-              <div aria-hidden className="bg-grid-dark absolute inset-0 -z-10" />
-              <div aria-hidden className="absolute -right-16 -top-16 -z-10 size-56 rounded-full bg-gold-500/20 blur-3xl" />
+            <div className="border-t-[3px] border-gold-500 bg-navy-900 p-7 text-white">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-400">
                 Bank account
               </p>
@@ -81,14 +79,13 @@ export default function PaymentPage() {
                   </div>
                 ))}
               </dl>
-              <p className="mt-5 rounded-lg bg-gold-500/10 px-3 py-2 text-xs leading-5 text-gold-100">
+              <p className="mt-5 bg-gold-500/10 px-3 py-2 text-xs leading-5 text-gold-100">
                 Always include your invoice reference in the transfer description.
                 SWIFT code is for international transfers.
               </p>
             </div>
 
-            <div className="card relative overflow-hidden p-7">
-              <div aria-hidden className="absolute inset-x-0 top-0 h-1 bg-linear-to-r from-gold-400 to-gold-600" />
+            <div className="card border-t-[3px] border-t-gold-500 p-7">
               <p className="eyebrow">Accepted method</p>
               <h2 className="mt-2 text-xl font-semibold">Bank transfer</h2>
               <ul className="mt-4 space-y-2 text-sm text-navy-700">
@@ -102,7 +99,7 @@ export default function PaymentPage() {
               </p>
             </div>
 
-            <div className="rounded-2xl border border-gold-100 bg-gold-50 p-6">
+            <div className=" border border-gold-100 bg-gold-50 p-6">
               <h2 className="font-semibold text-navy-900">Protect yourself</h2>
               <p className="mt-2 text-sm leading-6 text-gold-700">
                 Only pay into the {bankTransfer.bankName} account shown on this page and on

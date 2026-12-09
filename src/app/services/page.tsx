@@ -83,10 +83,11 @@ export default function ServicesPage() {
           ))}
         </ul>
 
-        <h2 className="mt-20 text-2xl font-bold tracking-tight">How it works</h2>
+        <h2 className="mt-20 text-3xl text-navy-900">How It Works</h2>
+        <div aria-hidden className="mt-4 h-[3px] w-14 bg-gold-500" />
         <ol className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((s) => (
-            <li key={s.n} className="rounded-2xl bg-navy-50 p-6">
+            <li key={s.n} className="border border-navy-100 border-t-[3px] border-t-navy-900 bg-white p-6">
               <span className="flex size-9 items-center justify-center rounded-full bg-navy-900 text-sm font-bold text-gold-400">
                 {s.n}
               </span>
