@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import { PurchasePanel } from "@/components/products/PurchasePanel";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import {
   getProduct,
@@ -91,12 +93,9 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
 
           <div className="mt-6 border-t border-navy-100 pt-6">
             {purchasable ? (
-              // Download (free) / checkout (paid) is implemented in Phase F–H.
-              <p className="text-sm text-navy-700">
-                {product.pricing === "FREE"
-                  ? "Free download through your account is coming soon."
-                  : "Online checkout is coming soon."}
-              </p>
+              <Suspense fallback={<p className="text-sm text-navy-700">Loading…</p>}>
+                <PurchasePanel product={product} />
+              </Suspense>
             ) : (
               <p className="text-sm text-navy-700">
                 {product.pricing === "FREE"
@@ -114,9 +113,11 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
                 View live demo
               </a>
             )}
-            <Link href="/contact" className="btn-navy mt-3 w-full">
-              Register interest
-            </Link>
+            {!purchasable && (
+              <Link href="/contact" className="btn-navy mt-3 w-full">
+                Register interest
+              </Link>
+            )}
           </div>
 
           {product.pricing === "PAID" && (

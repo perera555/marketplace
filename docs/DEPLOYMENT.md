@@ -15,6 +15,19 @@
 
 Never commit `.env*` files (only `.env.example`).
 
+## Database (Neon via Vercel integration)
+
+- Resource `marketplace-db` (Neon free plan, region iad1), connected to this project for all environments.
+- **Local and production currently use the same database.** Before working on schema changes, create a
+  Neon development branch and point `.env.local` at it.
+- Migrations are NOT run automatically on deploy. After a schema change:
+  1. Back up / branch the database in the Neon dashboard.
+  2. `npx prisma migrate dev --name <change>` against the dev branch.
+  3. Review the SQL in `prisma/migrations/`, commit.
+  4. With approval: `npm run db:migrate` against production (`DATABASE_URL_UNPOOLED`).
+
+See [ADMIN_GUIDE.md](ADMIN_GUIDE.md) for admin setup, the bank-transfer workflow and R2 downloads.
+
 ## Connecting the custom domain (Phase M — owner action)
 
 1. Vercel → Project → Settings → Domains → add `marketplace.dhanushkaperera.com`.

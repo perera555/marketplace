@@ -1,0 +1,209 @@
+// Dhanushka Software Marketplace — database schema (Phase B/D/E/H foundations).
+// Products are still defined in src/data/products.ts and referenced by slug.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ---------------------------------------------------------------------------
+// Authentication (Better Auth core tables)
+// ---------------------------------------------------------------------------
+
+model User {
+  id            String    @id
+  name          String
+  email         String    @unique
+  emailVerified Boolean   @default(false)
+  image         String?
+  /// "CUSTOMER" or "ADMIN". Never settable from sign-up (Better Auth input: false).
+  role          String    @default("CUSTOMER")
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  sessions  Session[]
+  accounts  Account[]
+  orders    Order[]
+  licences  Licence[]
+  downloads DownloadEvent[]
+
+  @@map("user")
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime
+  token     String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([userId])
+  @@map("account")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+  @@map("verification")
+}
+
+model RateLimit {
+  id          String @id
+  key         String @unique
+  count       Int
+  lastRequest BigInt
+
+  @@map("rateLimit")
+}
+
+// ---------------------------------------------------------------------------
+// Commerce
+// ---------------------------------------------------------------------------
+
+enum OrderStatus {
+  PENDING_INVOICE // customer requested; owner has not yet set the amount
+  AWAITING_TRANSFER // invoice amount set; waiting for bank transfer
+  PAID // owner confirmed funds received in the bank account
+  CANCELLED
+  REFUNDED
+}
+
+enum LicenceType {
+  PERSONAL
+  SINGLE_BUSINESS
+  EXTENDED_COMMERCIAL
+  WHITE_LABEL
+  ENTERPRISE
+  FREE
+}
+
+enum LicenceStatus {
+  ACTIVE
+  REVOKED
+}
+
+model Order {
+  id           String      @id @default(cuid())
+  /// Payment reference the customer writes on the bank transfer, e.g. DSM-2026-7KQ4XM
+  reference    String      @unique
+  userId       String
+  user         User        @relation(fields: [userId], references: [id], onDelete: Restrict)
+  productSlug  String
+  licenceType  LicenceType
+  status       OrderStatus @default(PENDING_INVOICE)
+  /// Decimal-safe money. Null until the owner issues the invoice amount.
+  amount       Decimal?    @db.Decimal(12, 2)
+  currency     String?     @db.VarChar(3)
+  customerNote String?     @db.VarChar(1000)
+  adminNote    String?     @db.VarChar(1000)
+  paidAt       DateTime?
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+
+  licence Licence?
+
+  @@index([userId])
+  @@index([status])
+  @@map("order")
+}
+
+model Licence {
+  id            String        @id @default(cuid())
+  key           String        @unique
+  userId        String
+  user          User          @relation(fields: [userId], references: [id], onDelete: Restrict)
+  orderId       String        @unique
+  order         Order         @relation(fields: [orderId], references: [id], onDelete: Restrict)
+  productSlug   String
+  type          LicenceType
+  status        LicenceStatus @default(ACTIVE)
+  installations Int           @default(1)
+  issuedAt      DateTime      @default(now())
+  expiresAt     DateTime?
+
+  downloads DownloadEvent[]
+
+  @@index([userId])
+  @@map("licence")
+}
+
+/// A downloadable package version stored in PRIVATE object storage (Cloudflare R2).
+model ProductPackage {
+  id          String   @id @default(cuid())
+  productSlug String
+  version     String   @db.VarChar(40)
+  /// Object key inside the private R2 bucket, e.g. cineflix/cineflix-1.0.0.zip
+  storageKey  String
+  fileName    String
+  isCurrent   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+
+  downloads DownloadEvent[]
+
+  @@unique([productSlug, version])
+  @@index([productSlug, isCurrent])
+  @@map("product_package")
+}
+
+model DownloadEvent {
+  id        String         @id @default(cuid())
+  userId    String
+  user      User           @relation(fields: [userId], references: [id], onDelete: Restrict)
+  licenceId String
+  licence   Licence        @relation(fields: [licenceId], references: [id], onDelete: Restrict)
+  packageId String
+  package   ProductPackage @relation(fields: [packageId], references: [id], onDelete: Restrict)
+  createdAt DateTime       @default(now())
+
+  @@index([userId])
+  @@index([licenceId])
+  @@map("download_event")
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  actorId   String?
+  action    String   @db.VarChar(80)
+  entity    String   @db.VarChar(40)
+  entityId  String?
+  details   Json?
+  createdAt DateTime @default(now())
+
+  @@index([entity, entityId])
+  @@index([createdAt])
+  @@map("audit_log")
+}

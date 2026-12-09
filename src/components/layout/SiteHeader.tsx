@@ -1,4 +1,6 @@
 ﻿import Link from "next/link";
+import { Suspense } from "react";
+import { AccountLink, AccountLinkFallback } from "./AccountLink";
 import { bankTransfer, mainNav, site } from "@/lib/site";
 
 export function Logo({ dark = false }: { dark?: boolean }) {
@@ -57,9 +59,11 @@ export function SiteHeader() {
             ))}
           </ul>
         </nav>
-        <Link href="/contact" className="btn-navy hidden xl:inline-flex">
-          Request a Quote
-        </Link>
+        <div className="ml-auto hidden sm:block lg:ml-0">
+          <Suspense fallback={<AccountLinkFallback />}>
+            <AccountLink />
+          </Suspense>
+        </div>
         {/* Mobile menu: native <details>, no client JS required */}
         <details className="relative lg:hidden">
           <summary className="flex cursor-pointer list-none items-center border border-navy-200 px-4 py-2 text-sm font-semibold text-navy-900 hover:bg-navy-50 [&::-webkit-details-marker]:hidden">
@@ -70,7 +74,7 @@ export function SiteHeader() {
             className="absolute right-0 mt-2 w-60 border border-navy-100 border-t-[3px] border-t-gold-500 bg-white shadow-lg"
           >
             <ul className="divide-y divide-navy-100">
-              {mainNav.map((item) => (
+              {[...mainNav, { href: "/account", label: "My account" }].map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
