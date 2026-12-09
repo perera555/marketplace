@@ -205,6 +205,30 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Payment */}
+      <section className="container-page pb-20">
+        <div className="flex flex-col gap-6 rounded-3xl border border-gold-100 bg-gold-50 p-8 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-start gap-4">
+            <span
+              aria-hidden
+              className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-navy-900 text-xl text-gold-400"
+            >
+              ⇄
+            </span>
+            <div>
+              <p className="eyebrow">Payment</p>
+              <h2 className="mt-1 text-2xl font-semibold">Pay by bank transfer</h2>
+              <p className="mt-1 text-navy-700">
+                Bank of Ceylon · local and international (SWIFT) transfers against an official invoice.
+              </p>
+            </div>
+          </div>
+          <Link href="/payment" className="btn-navy shrink-0">
+            View bank details
+          </Link>
+        </div>
+      </section>
+
       {/* Offers */}
       <section className="bg-navy-50">
         <div className="container-page py-20">

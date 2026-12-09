@@ -27,6 +27,7 @@ export const mainNav = [
   { href: "/buy", label: "Buy" },
   { href: "/services", label: "Services" },
   { href: "/pricing", label: "Pricing" },
+  { href: "/payment", label: "Payment" },
   { href: "/about", label: "About" },
   { href: "/faq", label: "FAQ" },
   { href: "/contact", label: "Contact" },
