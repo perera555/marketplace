@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+/*
+ * Design system — navy, gold and white.
+ * Contrast notes (WCAG AA):
+ *  - navy-900 on white and white on navy-900: > 15:1
+ *  - gold-700 on white: ~5:1 (use for gold TEXT on light backgrounds)
+ *  - gold-400 on navy-900: ~8:1 (use for gold text/accents on dark backgrounds)
+ *  - gold-500 is for fills/borders/buttons only (navy text on gold-500 ≈ 8:1)
+ */
+@theme {
+  --color-navy-50: #f2f5fa;
+  --color-navy-100: #e1e8f2;
+  --color-navy-200: #c3d0e4;
+  --color-navy-600: #2e4a75;
+  --color-navy-700: #1f3a63;
+  --color-navy-800: #142b4d;
+  --color-navy-900: #0b1f3a;
+  --color-navy-950: #06142a;
+
+  --color-gold-50: #fbf7ea;
+  --color-gold-100: #f5ecc9;
+  --color-gold-400: #e0bd4f;
+  --color-gold-500: #c9a227;
+  --color-gold-600: #a6841c;
+  --color-gold-700: #7f6414;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-display: var(--font-fraunces), Georgia, serif;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+  body {
+    @apply bg-white text-navy-900 font-sans;
+  }
+  h1,
+  h2 {
+    @apply font-display tracking-tight;
+    font-optical-sizing: auto;
+  }
+  ::selection {
+    @apply bg-gold-400 text-navy-950;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-gold-500;
+  }
+}
+
+@utility container-page {
+  @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition-colors;
+}
+@utility btn-gold {
+  @apply btn bg-gradient-to-b from-gold-400 to-gold-500 text-navy-950 shadow-lg shadow-gold-500/20 ring-1 ring-inset ring-white/30 hover:from-gold-400 hover:to-gold-400;
+}
+/* Decorative dot grid for dark sections */
+@utility bg-grid-dark {
+  background-image: radial-gradient(rgb(255 255 255 / 0.08) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+/* Gold gradient text (decorative headline accent; used on navy only) */
+@utility text-gold-gradient {
+  @apply bg-gradient-to-r from-gold-400 via-gold-100 to-gold-400 bg-clip-text text-transparent;
+}
+@utility btn-navy {
+  @apply btn bg-navy-900 text-white hover:bg-navy-700;
+}
+@utility btn-outline-light {
+  @apply btn border border-white/40 text-white hover:bg-white/10;
+}
+@utility btn-outline {
+  @apply btn border border-navy-200 text-navy-900 hover:bg-navy-50;
+}
+@utility eyebrow {
+  @apply text-xs font-semibold uppercase tracking-[0.18em] text-gold-700;
+}
+@utility card {
+  @apply rounded-2xl border border-navy-100 bg-white shadow-sm;
+}
+@utility prose-page {
+  & h2 {
+    @apply mt-10 mb-3 text-xl font-semibold text-navy-900;
+  }
+  & p,
+  & li {
+    @apply text-navy-700 leading-7;
+  }
+  & ul {
+    @apply list-disc pl-6 space-y-1;
+  }
+}

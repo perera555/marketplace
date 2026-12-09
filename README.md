@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Dhanushka Software Marketplace
 
-## Getting Started
+The central marketplace for showcasing and selling Dhanushka Perera's web applications:
+source-code licences, installation services, white-label packages and (later) hosted subscriptions.
 
-First, run the development server:
+Planned domain: `marketplace.dhanushkaperera.com`
 
-```bash
+> Each product application lives in its **own** repository and deployment. This project only
+> manages listings, customers, orders, licences, downloads and support.
+
+## Status
+
+| Phase | Deliverable | Status |
+| --- | --- | --- |
+| A | Architecture, design system, project skeleton | ✅ Done |
+| C (preview) | Static catalogue and product pages | ✅ Static preview |
+| B | PostgreSQL/Prisma, authentication, roles | ⏳ Awaiting approval |
+| D–M | Dashboard, admin, checkout, payments, licences, downloads, etc. | Not started |
+
+No payments, accounts or database exist yet. All products are listed as **Coming Soon**.
+
+## Quick start (Windows)
+
+```powershell
+npm install
+copy .env.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Script | Purpose |
+| --- | --- |
+| `npm run dev` | Development server |
+| `npm run build` | Production build |
+| `npm run start` | Serve the production build |
+| `npm run typecheck` | TypeScript check |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Editing products
 
-## Learn More
+Until the database arrives (Phase B/E), edit [`src/data/products.ts`](src/data/products.ts).
+Do not mark a product `AVAILABLE` or add a price until it passes the checklist in
+[`docs/COMMERCIAL_READINESS.md`](docs/COMMERCIAL_READINESS.md).
 
-To learn more about Next.js, take a look at the following resources:
+## Documentation
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [Architecture](docs/ARCHITECTURE.md)
+- [Deployment](docs/DEPLOYMENT.md)
+- [Security](docs/SECURITY.md)
+- [Commercial readiness](docs/COMMERCIAL_READINESS.md)
