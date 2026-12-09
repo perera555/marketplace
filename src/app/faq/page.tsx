@@ -29,6 +29,10 @@ const faqs = [
     a: "Only under a White-Label or Extended licence where the product's code and assets permit it. The licence agreement for each product sets out what is allowed.",
   },
   {
+    q: "How do I pay?",
+    a: "By bank transfer. We send an official invoice with our bank details and a unique payment reference. Once the funds are received, we confirm by email and deliver your order. We will never ask you to pay into a different account by message or phone.",
+  },
+  {
     q: "How will downloads work?",
     a: "After payment is verified, your purchase appears in your account and you download through a private, time-limited link.",
   },

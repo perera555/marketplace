@@ -42,6 +42,17 @@ export default function PricingPage() {
           modification, redistribution, updates and support) are set out in the
           licence agreement for that product.
         </div>
+        <div className="mt-6 flex flex-col gap-4 rounded-2xl border border-navy-100 p-6 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 className="font-semibold">Payment by bank transfer</h2>
+            <p className="mt-1 text-sm text-navy-700">
+              Pay against an official invoice with a unique reference.
+            </p>
+          </div>
+          <Link href="/payment" className="btn-outline shrink-0">
+            How payment works
+          </Link>
+        </div>
         <Link href="/contact" className="btn-navy mt-10">
           Request a quotation
         </Link>

@@ -53,7 +53,7 @@ const services = [
 const steps = [
   { n: "1", title: "Choose", text: "Pick an application and the option that suits you." },
   { n: "2", title: "Confirm", text: "Review the licence terms, deliverables and price." },
-  { n: "3", title: "Pay securely", text: "Payment is verified before anything is delivered." },
+  { n: "3", title: "Pay by bank transfer", text: "Pay against your invoice. Payment is confirmed before anything is delivered." },
   { n: "4", title: "Receive", text: "Download through your account, or we install it for you." },
 ];
 

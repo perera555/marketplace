@@ -29,6 +29,20 @@ A product may only be set to `AVAILABLE` (and given a price) when **every** item
 | Operations | Support contact, refund process, costs, service limits defined | Not started |
 | Legal | Terms, Privacy, Refund, Licence Agreement reviewed | Placeholders only |
 
+## Bank transfer (manual payment, current method)
+
+Public site: `/payment` explains the process. Bank account details are **not** published on the
+website; they appear only on official invoices (reduces payment-redirection fraud).
+
+Owner process until Phase F/G automates it:
+1. Issue invoice with a unique reference (e.g. `DSM-2026-0001`) and bank details.
+2. Match incoming transfer by reference and amount **in the bank account itself** (not a customer screenshot).
+3. Confirm to the customer by email, then deliver licence/download/installation.
+4. Record invoice number, reference, amount, currency, date received and delivery date.
+
+Later (Phase F/G): `BANK_TRANSFER` payment method in the provider-independent payment interface,
+order status `AWAITING_TRANSFER` → `PAID` set only by an admin, with an audit-log entry.
+
 ## Open business decisions (owner)
 
 - Payment provider: verify Sri Lankan merchant eligibility, currencies (LKR/USD), settlement and fees.

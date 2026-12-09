@@ -11,6 +11,7 @@ const columns = [
       { href: "/buy", label: "Buy software" },
       { href: "/services", label: "Services" },
       { href: "/pricing", label: "Pricing" },
+      { href: "/payment", label: "Payment methods" },
     ],
   },
   {
