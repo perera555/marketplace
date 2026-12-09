@@ -30,7 +30,7 @@ const faqs = [
   },
   {
     q: "How do I pay?",
-    a: "By bank transfer. We send an official invoice with our bank details and a unique payment reference. Once the funds are received, we confirm by email and deliver your order. We will never ask you to pay into a different account by message or phone.",
+    a: "By bank transfer to our Bank of Ceylon account (details on the Payment page). We send an official invoice with a unique payment reference; include it with your transfer. Once the funds are received, we confirm by email and deliver your order. We will never ask you to pay into a different account by message or phone.",
   },
   {
     q: "How will downloads work?",

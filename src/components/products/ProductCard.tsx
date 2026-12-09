@@ -23,7 +23,7 @@ export function ProductCard({ product }: { product: Product }) {
       className="group flex h-full flex-col overflow-hidden rounded-2xl border border-navy-100 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-gold-400 hover:shadow-xl hover:shadow-navy-900/10"
     >
       <div
-        className={`relative flex h-40 items-center justify-center overflow-hidden bg-gradient-to-br ${coverFor(product.slug)}`}
+        className={`relative flex h-40 items-center justify-center overflow-hidden bg-linear-to-br ${coverFor(product.slug)}`}
       >
         <div aria-hidden className="bg-grid-dark absolute inset-0" />
         <span

@@ -31,8 +31,10 @@ A product may only be set to `AVAILABLE` (and given a price) when **every** item
 
 ## Bank transfer (manual payment, current method)
 
-Public site: `/payment` explains the process. Bank account details are **not** published on the
-website; they appear only on official invoices (reduces payment-redirection fraud).
+Public site: `/payment` explains the process and shows the owner-approved bank account
+(Bank of Ceylon), configured in `src/lib/site.ts` (`bankTransfer`). Account holder name is still to
+be added. Any change to these details must be verified with the bank before publishing, and
+customers should be told about changes through a trusted channel (payment-redirection fraud risk).
 
 Owner process until Phase F/G automates it:
 1. Issue invoice with a unique reference (e.g. `DSM-2026-0001`) and bank details.

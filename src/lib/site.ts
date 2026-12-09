@@ -8,6 +8,19 @@ export const site = {
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || null,
 } as const;
 
+/** Bank transfer details shown on /payment. Verify before every change. */
+export const bankTransfer = {
+  bankName: "Bank of Ceylon",
+  // TODO(owner): add the exact account holder name as registered with the bank.
+  accountName: null as string | null,
+  accountNumber: "0000267520",
+  branch: "Personal Branch",
+  branchCode: "681",
+  swift: "BCEYLKLX",
+  swift11: "BCEYLKLXXXX",
+  country: "Sri Lanka",
+} as const;
+
 export const mainNav = [
   { href: "/products", label: "Software" },
   { href: "/free", label: "Free" },

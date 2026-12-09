@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { bankTransfer } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Payment methods",
@@ -15,7 +16,7 @@ const steps = [
   },
   {
     title: "Receive your invoice",
-    text: "Your invoice includes our bank account details and a unique payment reference for your order.",
+    text: "Your invoice confirms the amount, our bank account details and a unique payment reference for your order.",
   },
   {
     title: "Pay by bank transfer",
@@ -55,8 +56,39 @@ export default function PaymentPage() {
           </div>
 
           <aside className="space-y-6">
+            <div className="relative isolate overflow-hidden rounded-2xl bg-navy-950 p-7 text-white shadow-xl shadow-navy-900/20">
+              <div aria-hidden className="bg-grid-dark absolute inset-0 -z-10" />
+              <div aria-hidden className="absolute -right-16 -top-16 -z-10 size-56 rounded-full bg-gold-500/20 blur-3xl" />
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-400">
+                Bank account
+              </p>
+              <h2 className="mt-2 text-xl font-semibold">{bankTransfer.bankName}</h2>
+              <dl className="mt-5 space-y-3 text-sm">
+                {[
+                  ...(bankTransfer.accountName
+                    ? [["Account name", bankTransfer.accountName] as const]
+                    : []),
+                  ["Account number", bankTransfer.accountNumber],
+                  ["Branch", `${bankTransfer.branch} (code ${bankTransfer.branchCode})`],
+                  ["SWIFT / BIC", `${bankTransfer.swift} · ${bankTransfer.swift11}`],
+                  ["Country", bankTransfer.country],
+                ].map(([label, value]) => (
+                  <div key={label} className="flex flex-col border-b border-white/10 pb-3 last:border-0 last:pb-0">
+                    <dt className="text-xs text-navy-200">{label}</dt>
+                    <dd className="mt-0.5 font-mono text-base font-semibold tracking-wide text-white select-all">
+                      {value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="mt-5 rounded-lg bg-gold-500/10 px-3 py-2 text-xs leading-5 text-gold-100">
+                Always include your invoice reference in the transfer description.
+                SWIFT code is for international transfers.
+              </p>
+            </div>
+
             <div className="card relative overflow-hidden p-7">
-              <div aria-hidden className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-gold-400 to-gold-600" />
+              <div aria-hidden className="absolute inset-x-0 top-0 h-1 bg-linear-to-r from-gold-400 to-gold-600" />
               <p className="eyebrow">Accepted method</p>
               <h2 className="mt-2 text-xl font-semibold">Bank transfer</h2>
               <ul className="mt-4 space-y-2 text-sm text-navy-700">
@@ -73,9 +105,9 @@ export default function PaymentPage() {
             <div className="rounded-2xl border border-gold-100 bg-gold-50 p-6">
               <h2 className="font-semibold text-navy-900">Protect yourself</h2>
               <p className="mt-2 text-sm leading-6 text-gold-700">
-                Our bank details are only sent on an official invoice. We will never ask
-                you to pay into a different account by message or phone. If anything
-                looks unusual, contact us before paying.
+                Only pay into the {bankTransfer.bankName} account shown on this page and on
+                your invoice. We will never ask you to pay into a different account by
+                message or phone. If anything looks unusual, contact us before paying.
               </p>
             </div>
 

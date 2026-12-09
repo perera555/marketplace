@@ -101,7 +101,7 @@ export default function HomePage() {
 
           {/* Decorative catalogue preview */}
           <div aria-hidden className="relative hidden lg:block">
-            <div className="absolute -inset-6 rounded-[2rem] bg-gradient-to-tr from-gold-500/20 to-transparent blur-2xl" />
+            <div className="absolute -inset-6 rounded-[2rem] bg-linear-to-tr from-gold-500/20 to-transparent blur-2xl" />
             <div className="relative rotate-1 rounded-2xl border border-white/10 bg-navy-900/80 shadow-2xl shadow-black/40 backdrop-blur">
               <div className="flex items-center gap-1.5 border-b border-white/10 px-4 py-3">
                 <span className="size-2.5 rounded-full bg-white/20" />
@@ -115,7 +115,7 @@ export default function HomePage() {
                 {featured.slice(0, 4).map((p, i) => (
                   <div key={p.slug} className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
                     <div
-                      className={`flex h-16 items-center justify-center rounded-lg bg-gradient-to-br ${
+                      className={`flex h-16 items-center justify-center rounded-lg bg-linear-to-br ${
                         i % 2 ? "from-gold-700 to-navy-900" : "from-navy-700 to-navy-950"
                       }`}
                     >
@@ -170,7 +170,7 @@ export default function HomePage() {
         <div className="grid gap-6 md:grid-cols-2">
           <Link
             href="/free"
-            className="group relative overflow-hidden rounded-3xl border border-emerald-100 bg-gradient-to-br from-emerald-50 to-white p-8 transition hover:-translate-y-1 hover:shadow-xl"
+            className="group relative overflow-hidden rounded-3xl border border-emerald-100 bg-linear-to-br from-emerald-50 to-white p-8 transition hover:-translate-y-1 hover:shadow-xl"
           >
             <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold uppercase tracking-wider text-emerald-800">
               Free
@@ -216,7 +216,7 @@ export default function HomePage() {
                 key={o.type}
                 className="card group relative overflow-hidden p-6 transition hover:-translate-y-1 hover:shadow-lg"
               >
-                <div aria-hidden className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-gold-400 to-gold-600 opacity-0 transition group-hover:opacity-100" />
+                <div aria-hidden className="absolute inset-x-0 top-0 h-1 bg-linear-to-r from-gold-400 to-gold-600 opacity-0 transition group-hover:opacity-100" />
                 <span className="font-display text-3xl font-semibold text-gold-500">
                   0{i + 1}
                 </span>

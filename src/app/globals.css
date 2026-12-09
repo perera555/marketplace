@@ -57,7 +57,7 @@
   @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition-colors;
 }
 @utility btn-gold {
-  @apply btn bg-gradient-to-b from-gold-400 to-gold-500 text-navy-950 shadow-lg shadow-gold-500/20 ring-1 ring-inset ring-white/30 hover:from-gold-400 hover:to-gold-400;
+  @apply btn bg-linear-to-b from-gold-400 to-gold-500 text-navy-950 shadow-lg shadow-gold-500/20 ring-1 ring-inset ring-white/30 hover:from-gold-400 hover:to-gold-400;
 }
 /* Decorative dot grid for dark sections */
 @utility bg-grid-dark {
@@ -66,7 +66,7 @@
 }
 /* Gold gradient text (decorative headline accent; used on navy only) */
 @utility text-gold-gradient {
-  @apply bg-gradient-to-r from-gold-400 via-gold-100 to-gold-400 bg-clip-text text-transparent;
+  @apply bg-linear-to-r from-gold-400 via-gold-100 to-gold-400 bg-clip-text text-transparent;
 }
 @utility btn-navy {
   @apply btn bg-navy-900 text-white hover:bg-navy-700;

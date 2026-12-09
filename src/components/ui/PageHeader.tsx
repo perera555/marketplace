@@ -24,7 +24,7 @@ export function PageHeader({
         <h1 className="mt-4 max-w-3xl text-4xl font-semibold sm:text-5xl">{title}</h1>
         {intro && <p className="mt-5 max-w-2xl text-lg leading-8 text-navy-100">{intro}</p>}
       </div>
-      <div aria-hidden className="h-px bg-gradient-to-r from-transparent via-gold-500/60 to-transparent" />
+      <div aria-hidden className="h-px bg-linear-to-r from-transparent via-gold-500/60 to-transparent" />
     </section>
   );
 }
